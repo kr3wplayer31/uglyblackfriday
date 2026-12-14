@@ -358,7 +358,7 @@
 </style>
 </head>
 <body>
-<div class="announce">🎄 <b>Order by Dec 18</b> for Christmas delivery 🎄 30-day easy returns</div>
+<div class="announce">🎄 <b>Christmas delivery is no longer guaranteed</b> — orders placed now may arrive after Christmas 🎄 30-day easy returns</div>
 
 <header>
   <div class="brandmark">
@@ -2476,7 +2476,7 @@
     </div>
     <details class="faq-item">
       <summary>🚚 How long does shipping take?</summary>
-      <p>Every sweater is printed and fulfilled to order — we do not pull them off a warehouse shelf. Please order early: <strong>order by December 18 for Christmas delivery</strong>. That date is on our countdown for a reason.</p>
+      <p>Every sweater is printed and fulfilled to order — we do not pull them off a warehouse shelf. <strong>Christmas delivery is no longer guaranteed</strong> — orders placed now may arrive after Christmas.</p>
     </details>
     <details class="faq-item">
       <summary>↩️ What if it does not fit?</summary>
@@ -2575,7 +2575,7 @@
     return t;
   }
   var BF=detroitToUTC(2026,11,27,0,0,0);       /* Black Friday — midnight tonight, Detroit */
-  var SHIP=detroitToUTC(2026,12,18,23,59,59);  /* last safe order moment for Christmas delivery, Detroit */
+  var SHIP=detroitToUTC(2026,12,25,23,59,59);  /* Christmas Day, Detroit — delivery no longer guaranteed (Dec 14 cliff) */
   var JOIN='https://shop.artificial-intelligencenow.com/pages/join-the-list';
   var el={
     strip:document.getElementById('cdStrip'),
@@ -2606,7 +2606,7 @@
     } else if(phase===2){
       el.kicker.textContent='THE DROP IS OPEN';
       el.head.innerHTML='BLACK FRIDAY IS <span class="yellow">LIVE</span>';
-      el.cap.textContent='ORDER BY DEC 18 FOR CHRISTMAS DELIVERY — TIME LEFT TO ORDER:';
+      el.cap.textContent='CHRISTMAS DELIVERY IS NO LONGER GUARANTEED — TIME LEFT UNTIL CHRISTMAS:';
       el.blocks.style.display='';
       el.sub.innerHTML='The cartoon wall, the pet sweaters, and the matching sets are all live. '+joinLink()+' for 10% OFF your first order.';
     } else {
@@ -2614,7 +2614,7 @@
       el.head.innerHTML='MERRY <span class="yellow">CHRISTMAS!</span>';
       el.cap.textContent='';
       el.blocks.style.display='none';
-      el.sub.innerHTML='The Christmas delivery cutoff (Dec 18) has passed — sweaters still ship for New Year\u2019s and beyond. '+joinLink()+' for 10% OFF your first order.';
+      el.sub.innerHTML='Christmas has passed — sweaters still ship for New Year\u2019s and beyond. '+joinLink()+' for 10% OFF your first order.';
       el.strip.innerHTML='MERRY CHRISTMAS FROM UGLY BLACK FRIDAY';
     }
   }
@@ -2634,12 +2634,12 @@
     if(phase===1){
       el.strip.innerHTML='BLACK FRIDAY DROPS IN <span class="cd-strip-time">'+compact(sp)+'</span>';
     } else {
-      el.strip.innerHTML='BLACK FRIDAY IS LIVE — ORDER BY DEC 18 FOR CHRISTMAS &bull; <span class="cd-strip-time">'+compact(sp)+'</span> LEFT TO ORDER';
+      el.strip.innerHTML='BLACK FRIDAY IS LIVE — CHRISTMAS DELIVERY NO LONGER GUARANTEED &bull; <span class="cd-strip-time">'+compact(sp)+'</span> UNTIL CHRISTMAS';
     }
     if(sp.m!==lastMinute){
       lastMinute=sp.m;
       var words=(sp.d>0 ? sp.d+(sp.d===1?' day, ':' days, ') : '')+sp.h+(sp.h===1?' hour and ':' hours and ')+sp.m+(sp.m===1?' minute':' minutes');
-      el.sr.textContent=(phase===1 ? words+' until Black Friday.' : words+' left to order for Christmas delivery.');
+      el.sr.textContent=(phase===1 ? words+' until Black Friday.' : words+' left until Christmas. Christmas delivery is no longer guaranteed.');
     }
   }
   tick();
